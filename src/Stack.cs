@@ -2,34 +2,43 @@ namespace Automata;
 
 public class Stack
 {
-	public char[] Alphabet { get; set; }
-	public LinkedList<char> Storage { get; set; }
+	public string[] Alphabet { get; set; }
+	public LinkedList<string> Contents { get; set; }
 	
-	public Stack(char[] alphabet)
+
+	public Stack(string[] alphabet)
 	{
 		Alphabet = alphabet;
-		Storage = new();
+		Contents = new();
 	}
 
-	public void Push(char input)
+
+	public void Push(string input)
 	{
 		if (Alphabet.Contains(input))
 		{
-			Storage.AddLast(input);
+			Contents.AddLast(input);
 		}
 	}
 
-	public char? Pop()
+
+	public string? Pop()
 	{
-		if (Storage.Last != null)
+		if (Contents.Last != null)
 		{
-			var lastVal = Storage.Last.Value;
-			Storage.RemoveLast();
+			var lastVal = Contents.Last.Value;
+			Contents.RemoveLast();
 			return lastVal;
 		}
 		else
 		{
 			return null;
 		}
+	}
+	
+
+	public void Clear()
+	{
+		Contents.Clear();
 	}
 }

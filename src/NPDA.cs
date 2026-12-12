@@ -3,29 +3,29 @@ namespace Automata;
 
 public class NPDA
 {
-	public State[] States 		 { get; }
-	public char[] InputAlphabet  { get; }
-	public int StartState 		 { get; }
-	public char[] InitialStack 	 { get; }
-	public int[] AcceptingStates { get; }
+	public State[] States 		  { get; }
+	public string[] InputAlphabet { get; }
+	public int StartState 		  { get; }
+	public string InitialSymbol	  { get; }
+	public int[] AcceptingStates  { get; }
 
-	public Stack Storage 		 { get; }
-	public int CurrentState 	 { get; set; }
+	public Stack CurrentStack 	  { get; }
+	public int CurrentState 	  { get; set; }
 	
 	public NPDA(
 		State[] states,
-		char[] inputAlphabet,
-		char[] stackAlphabet,
+		string[] inputAlphabet,
+		string[] stackAlphabet,
 		int startState,
-		char[] initialStack,
+		string initialSymbol,
 		int[] acceptingStates
 	)
 	{
 		States = states;
 		InputAlphabet = inputAlphabet;
 		StartState = startState;
-		Storage = new(stackAlphabet);
-		InitialStack = initialStack;
+		CurrentStack = new(stackAlphabet);
+		InitialSymbol = initialSymbol;
 		AcceptingStates = acceptingStates;
 
 		Reset();
@@ -35,17 +35,14 @@ public class NPDA
 	public void Reset()
 	{
 		CurrentState = StartState;
-		Storage.Clear();
-		foreach (char c in InitialStack)
-		{
-			Storage.Push(c);
-		}
+		CurrentStack.Clear();
+		CurrentStack.Push(InitialSymbol);
 	}
 
 
-	public bool AcceptString(string input)
+	public bool AcceptString(string[] input)
 	{
-		foreach (char c in input)
+		foreach (string c in input)
 		{
 			if (!InputAlphabet.Contains(c))
 			{
