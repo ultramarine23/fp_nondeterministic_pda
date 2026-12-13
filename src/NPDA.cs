@@ -5,9 +5,10 @@ public class NPDA
 {
 	public State[] States 		  { get; }
 	public string[] InputAlphabet { get; }
-	public int StartState 		  { get; }
+	public int StartState 		  { get; } // index of the start state in States
 	public string InitialSymbol	  { get; }
-	public int[] AcceptingStates  { get; }
+	public int[] AcceptingStates  { get; } // indices of the accepting states in States
+	public TransitionFunction[] Transitions { get; }
 
 	public Stack CurrentStack 	  { get; }
 	public int CurrentState 	  { get; set; }
@@ -18,7 +19,8 @@ public class NPDA
 		string[] stackAlphabet,
 		int startState,
 		string initialSymbol,
-		int[] acceptingStates
+		int[] acceptingStates,
+		TransitionFunction[] transitions
 	)
 	{
 		States = states;
@@ -27,6 +29,7 @@ public class NPDA
 		CurrentStack = new(stackAlphabet);
 		InitialSymbol = initialSymbol;
 		AcceptingStates = acceptingStates;
+		Transitions = transitions;
 
 		Reset();
 	}
@@ -46,13 +49,24 @@ public class NPDA
 		{
 			if (!InputAlphabet.Contains(c))
 			{
-				throw new OutOfAlphabetException();
+				throw new NotInAlphabetException();
+			}
+
+			foreach (TransitionFunction delta in Transitions)
+			{
+				var transOutput = delta.TryTransition(CurrentState, c, CurrentStack.Top());
+				if (transOutput == null)
+				{
+					continue;
+				}
 			}
 		}
-
+		
 		return true;
 	}
 
 
-	public class OutOfAlphabetException : Exception {}
+
+
+	public class NotInAlphabetException : Exception {}
 }
