@@ -35,10 +35,15 @@ public class Stack
 			return null;
 		}
 	}
-	
+
 
 	public void Clear()
 	{
 		Contents.Clear();
+	}
+
+	public string Top()
+	{
+		return Contents.Last();
 	}
 }
