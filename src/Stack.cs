@@ -15,12 +15,30 @@ public class Stack
 
 	public void Push(string input)
 	{
-		if (Alphabet.Contains(input))
+		if (!Alphabet.Contains(input))
 		{
-			Contents.AddLast(input);
+			throw new NotInAlphabetException(input);
+		}
+
+		Contents.AddLast(input);
+	}
+
+	public class NotInAlphabetException : Exception
+	{
+		public NotInAlphabetException(string symbol)
+			: base($"'{symbol}' is not in the stack alphabet.")
+		{
 		}
 	}
 
+	public void PushMany(string[] symbols)
+	{
+		//Reverse because the last pushed symbol becomes the top
+		foreach(string symbol in symbols.Reverse())
+		{
+			Push(symbol);
+		}
+	}
 
 	public string? Pop()
 	{
@@ -42,8 +60,21 @@ public class Stack
 		Contents.Clear();
 	}
 
-	public string Top()
+	public string? Top()
 	{
-		return Contents.Last();
+
+		return Contents.Last?.Value;
+	}
+
+	public Stack Clone()
+	{
+		var copy = new Stack(Alphabet);
+
+		foreach (string symbol in Contents)
+		{
+			copy.Push(symbol);
+		}
+
+		return copy;
 	}
 }
