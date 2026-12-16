@@ -26,6 +26,7 @@ public class NPDA
 	public Stack Stack 	 	  { get; }
 	public string State 	  { get; set; }
 
+
 	// private helper method to get the state from Q, if it exists {g}
 	private static State? FindState(State[] q, string name)
 	{
@@ -167,7 +168,7 @@ public class NPDA
 
 		throw new InvalidOperationException("Invalid acceptance mode.");
 
-		
+
 	}
 
 	private List<Configuration> ApplyEpsilonClosure(
