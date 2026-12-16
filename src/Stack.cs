@@ -68,6 +68,11 @@ public class Stack
 		else return null;
 	}
 
+	public int Size()
+	{
+		return Contents.Count;
+	}
+
 	// List of Utility Methods {r}
 	// stuff like duplicate, stringify, etc.
 	// print is for debugging

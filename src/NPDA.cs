@@ -1,5 +1,11 @@
 namespace Automata;
 
+public enum Mode
+{
+	BY_FINAL_STATE,
+	BY_EMPTY_STACK
+}
+
 public class NPDA
 {
 	public record Configuration(string State, Stack Stack);
@@ -8,7 +14,7 @@ public class NPDA
 	private static readonly string[] DefaultGamma = ["Z0", "W", "X", "Y"];
 	private const string DefaultZ0 = "Z0";
 
-
+	private Mode AcceptanceMode = Mode.BY_FINAL_STATE;
 	public State[] Q 		  { get; } // list of all states
 	public string[] F  		  { get; } // names of accepting states in Q
 	public string[] Sigma	  { get; } // input alphabet
@@ -149,8 +155,19 @@ public class NPDA
 			}
 		}
 
-		return configurations.Any(configuration =>
-			F.Contains(configuration.State));
+		// Check acceptance based on the specified mode {r}
+		if (AcceptanceMode == Mode.BY_FINAL_STATE)
+		{
+			return configurations.Any(config => F.Contains(config.State));
+		}
+		else if (AcceptanceMode == Mode.BY_EMPTY_STACK)
+		{
+			return configurations.Any(config => config.Stack.Size() == 0);
+		}
+
+		throw new InvalidOperationException("Invalid acceptance mode.");
+
+		
 	}
 
 	private List<Configuration> ApplyEpsilonClosure(
