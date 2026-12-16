@@ -9,29 +9,29 @@ State[] states =
 string[] inputAlphabet = ["0", "1"];
 string[] stackAlphabet = ["Z0", "0"];
 
-TransitionFunction[] transitions =
-[
-    new(0, "0", "Z0", 0, ["0", "Z0"]),
-    new(0, "0", "0", 0, ["0", "0"]),
-    new(0, "1", "0", 1, [])
-];
+states[0].AddNext("0", "Z0", states[0], ["0", "Z0"]);
+states[0].AddNext("0", "0", states[0], ["0", "0"]);
+states[0].AddNext("1", "0", states[1], []);
 
 NPDA pda = new(
     states,
+    ["q1"],
     inputAlphabet,
     stackAlphabet,
-    0,
-    "Z0",
-    [1],
-    transitions
+    "q0",
+    "Z0"
 );
 
 Console.Write("Enter the input string: ");
 string? line = Console.ReadLine();
+if (line is null)
+{
+    return;
+}
 
 string[] input = line
     .Trim()
     .Select(character => character.ToString())
     .ToArray();
 
-Console.WriteLine(pda.AcceptString(input));
+Console.WriteLine(pda.DeltaHat(input));
